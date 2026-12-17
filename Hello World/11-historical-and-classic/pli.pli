@@ -1,0 +1,4 @@
+Hello: procedure options(main);
+    put list ('Hello, World!');
+    put skip;
+end Hello;

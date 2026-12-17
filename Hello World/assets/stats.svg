@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 432" width="860" height="432" role="img" aria-label="Language distribution across 14 categories">
+  <defs>
+    <style>
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .head { fill: #8b949e; font-size: 11px; letter-spacing: 0.9px; }
+      .label { fill: #c9d1d9; font-size: 12px; }
+      .count { fill: #8b949e; font-size: 12px; }
+      .bar {
+        transform-box: fill-box;
+        transform-origin: left center;
+        animation: grow 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+      @keyframes grow {
+        from { transform: scaleX(0); opacity: 0.2; }
+        to   { transform: scaleX(1); opacity: 1; }
+      }
+    </style>
+  </defs>
+  <rect x="0.5" y="0.5" width="859" height="431" rx="10" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
+  <text x="24" y="28" class="mono head">DISTRIBUTION BY CATEGORY</text>
+  <text x="836" y="28" text-anchor="end" class="mono head">TOTAL: 387 LANGUAGES</text>
+  <line x1="24" y1="38" x2="836" y2="38" stroke="#21262d" stroke-width="1"/>
+  
+  <g transform="translate(0, 48)">
+    <text x="24" y="14" class="mono label">Systems</text>
+    <rect x="165" y="4" width="630" height="12" rx="3" fill="#161b22"/>
+    <rect x="165" y="4" width="540" height="12" rx="3" fill="#3fb950" fill-opacity="0.82" class="bar" style="animation-delay:0.00s"/>
+    <text x="812" y="14" class="mono count">36</text>
+  </g>
+  <g transform="translate(0, 74)">
+    <text x="24" y="14" class="mono label">Web / Script</text>
+    <rect x="165" y="4" width="630" height="12" rx="3" fill="#161b22"/>
+    <rect x="165" y="4" width="630" height="12" rx="3" fill="#3fb950" fill-opacity="0.82" class="bar" style="animation-delay:0.05s"/>
+    <text x="812" y="14" class="mono count">42</text>
+  </g>
+  <g transform="translate(0, 100)">
+    <text x="24" y="14" class="mono label">Functional</text>
+    <rect x="165" y="4" width="630" height="12" rx="3" fill="#161b22"/>
+    <rect x="165" y="4" width="600" height="12" rx="3" fill="#3fb950" fill-opacity="0.82" class="bar" style="animation-delay:0.10s"/>
+    <text x="812" y="14" class="mono count">40</text>
+  </g>
+  <g transform="translate(0, 126)">
+    <text x="24" y="14" class="mono label">JVM / .NET</text>
+    <rect x="165" y="4" width="630" height="12" rx="3" fill="#161b22"/>
+    <rect x="165" y="4" width="300" height="12" rx="3" fill="#3fb950" fill-opacity="0.82" class="bar" style="animation-delay:0.15s"/>
+    <text x="812" y="14" class="mono count">20</text>
+  </g>
+  <g transform="translate(0, 152)">
+    <text x="24" y="14" class="mono label">Mobile / Game</text>
+    <rect x="165" y="4" width="630" height="12" rx="3" fill="#161b22"/>
+    <rect x="165" y="4" width="360" height="12" rx="3" fill="#3fb950" fill-opacity="0.82" class="bar" style="animation-delay:0.20s"/>
+    <text x="812" y="14" class="mono count">24</text>
+  </g>
+  <g transform="translate(0, 178)">
+    <text x="24" y="14" class="mono label">Scientific</text>
+    <rect x="165" y="4" width="630" height="12" rx="3" fill="#161b22"/>
+    <rect x="165" y="4" width="405" height="12" rx="3" fill="#3fb950" fill-opacity="0.82" class="bar" style="animation-delay:0.25s"/>
+    <text x="812" y="14" class="mono count">27</text>
+  </g>
+  <g transform="translate(0, 204)">
+    <text x="24" y="14" class="mono label">Shell / Ops</text>
+    <rect x="165" y="4" width="630" height="12" rx="3" fill="#161b22"/>
+    <rect x="165" y="4" width="360" height="12" rx="3" fill="#3fb950" fill-opacity="0.82" class="bar" style="animation-delay:0.30s"/>
+    <text x="812" y="14" class="mono count">24</text>
+  </g>
+  <g transform="translate(0, 230)">
+    <text x="24" y="14" class="mono label">Database</text>
+    <rect x="165" y="4" width="630" height="12" rx="3" fill="#161b22"/>
+    <rect x="165" y="4" width="345" height="12" rx="3" fill="#3fb950" fill-opacity="0.82" class="bar" style="animation-delay:0.35s"/>
+    <text x="812" y="14" class="mono count">23</text>
+  </g>
+  <g transform="translate(0, 256)">
+    <text x="24" y="14" class="mono label">Assembly</text>
+    <rect x="165" y="4" width="630" height="12" rx="3" fill="#161b22"/>
+    <rect x="165" y="4" width="240" height="12" rx="3" fill="#3fb950" fill-opacity="0.82" class="bar" style="animation-delay:0.40s"/>
+    <text x="812" y="14" class="mono count">16</text>
+  </g>
+  <g transform="translate(0, 282)">
+    <text x="24" y="14" class="mono label">Hardware</text>
+    <rect x="165" y="4" width="630" height="12" rx="3" fill="#161b22"/>
+    <rect x="165" y="4" width="165" height="12" rx="3" fill="#3fb950" fill-opacity="0.82" class="bar" style="animation-delay:0.45s"/>
+    <text x="812" y="14" class="mono count">11</text>
+  </g>
+  <g transform="translate(0, 308)">
+    <text x="24" y="14" class="mono label">Historical</text>
+    <rect x="165" y="4" width="630" height="12" rx="3" fill="#161b22"/>
+    <rect x="165" y="4" width="435" height="12" rx="3" fill="#3fb950" fill-opacity="0.82" class="bar" style="animation-delay:0.50s"/>
+    <text x="812" y="14" class="mono count">29</text>
+  </g>
+  <g transform="translate(0, 334)">
+    <text x="24" y="14" class="mono label">Esoteric</text>
+    <rect x="165" y="4" width="630" height="12" rx="3" fill="#161b22"/>
+    <rect x="165" y="4" width="375" height="12" rx="3" fill="#3fb950" fill-opacity="0.82" class="bar" style="animation-delay:0.55s"/>
+    <text x="812" y="14" class="mono count">25</text>
+  </g>
+  <g transform="translate(0, 360)">
+    <text x="24" y="14" class="mono label">Markup / Cfg</text>
+    <rect x="165" y="4" width="630" height="12" rx="3" fill="#161b22"/>
+    <rect x="165" y="4" width="630" height="12" rx="3" fill="#3fb950" fill-opacity="0.82" class="bar" style="animation-delay:0.60s"/>
+    <text x="812" y="14" class="mono count">42</text>
+  </g>
+  <g transform="translate(0, 386)">
+    <text x="24" y="14" class="mono label">Modern / Web3</text>
+    <rect x="165" y="4" width="630" height="12" rx="3" fill="#161b22"/>
+    <rect x="165" y="4" width="420" height="12" rx="3" fill="#3fb950" fill-opacity="0.82" class="bar" style="animation-delay:0.65s"/>
+    <text x="812" y="14" class="mono count">28</text>
+  </g>
+</svg>

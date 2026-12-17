@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hello, World. — 387 Programming Languages</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --surface-hover: #1c2128;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #3fb950;
+      --accent-soft: rgba(63, 185, 80, 0.12);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: -0.5px;
+    }
+    .sub {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .stats {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      gap: 16px;
+    }
+    .stats span strong { color: var(--accent); font-weight: 600; }
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .search-row {
+      display: flex;
+      gap: 10px;
+    }
+    input[type="search"] {
+      flex: 1;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 11px 14px;
+      color: var(--text);
+      font-size: 14px;
+      font-family: var(--sans);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    input[type="search"]:focus { border-color: var(--accent); }
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-family: var(--mono);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .pill:hover { color: var(--text); border-color: #484f58; }
+    .pill.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: border-color 0.15s;
+    }
+    .card:hover { border-color: #484f58; }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      border-bottom: 1px solid #21262d;
+      gap: 8px;
+    }
+    .lang-name {
+      font-weight: 600;
+      font-size: 14px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .file-ext {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .copy-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .copy-btn:hover { color: var(--text); border-color: #484f58; }
+    .copy-btn.copied { color: var(--accent); border-color: var(--accent); }
+    pre {
+      margin: 0;
+      padding: 12px 14px;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      line-height: 1.5;
+      overflow-x: auto;
+      max-height: 180px;
+      color: #c9d1d9;
+      background: #0d1117;
+      flex: 1;
+    }
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      color: var(--muted);
+      padding: 48px 16px;
+      font-family: var(--mono);
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Hello, World.</h1>
+        <p class="sub">Interactive archive of 387 real programming languages, one file each.</p>
+      </div>
+      <div class="stats">
+        <span><strong id="shownCount">387</strong> shown</span>
+        <span><strong>387</strong> total</span>
+        <span><strong>14</strong> categories</span>
+      </div>
+    </header>
+
+    <section class="controls">
+      <div class="search-row">
+        <input id="search" type="search" placeholder="Search language, filename, or syntax (e.g. rust, jaksel, .asm, cobol)..." autocomplete="off" />
+      </div>
+      <div id="pills" class="pills"></div>
+    </section>
+
+    <main id="grid" class="grid"></main>
+  </div>
+
+  <script src="./data.js"></script>
+  <script>
+    let DATA = null;
+    let activeCat = 'all';
+    let query = '';
+
+    const grid = document.getElementById('grid');
+    const pills = document.getElementById('pills');
+    const search = document.getElementById('search');
+    const shownCount = document.getElementById('shownCount');
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function renderPills() {
+      const allBtn = `<button class="pill ${activeCat === 'all' ? 'active' : ''}" data-cat="all">All (${DATA.total})</button>`;
+      const catBtns = DATA.categories
+        .map(c => `<button class="pill ${activeCat === c.id ? 'active' : ''}" data-cat="${c.id}">${c.short} (${c.count})</button>`)
+        .join('');
+      pills.innerHTML = allBtn + catBtns;
+    }
+
+    function renderGrid() {
+      const q = query.trim().toLowerCase();
+      const filtered = DATA.languages.filter(item => {
+        if (activeCat !== 'all' && item.cat !== activeCat) return false;
+        if (!q) return true;
+        return (
+          item.name.toLowerCase().includes(q) ||
+          item.file.toLowerCase().includes(q) ||
+          item.code.toLowerCase().includes(q)
+        );
+      });
+
+      shownCount.textContent = filtered.length;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '<div class="empty">No matching languages found.</div>';
+        return;
+      }
+
+      grid.innerHTML = filtered.map((item, idx) => `
+        <article class="card">
+          <div class="card-head">
+            <span class="lang-name" title="${escapeHtml(item.name)}">${escapeHtml(item.name)}</span>
+            <div class="card-actions">
+              <span class="file-ext">${escapeHtml(item.file)}</span>
+              <button class="copy-btn" data-idx="${idx}">copy</button>
+            </div>
+          </div>
+          <pre><code>${escapeHtml(item.code)}</code></pre>
+        </article>
+      `).join('');
+
+      grid.querySelectorAll('.copy-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = filtered[Number(btn.dataset.idx)];
+          navigator.clipboard.writeText(item.code).then(() => {
+            btn.textContent = 'copied';
+            btn.classList.add('copied');
+            setTimeout(() => {
+              btn.textContent = 'copy';
+              btn.classList.remove('copied');
+            }, 1200);
+          });
+        });
+      });
+    }
+
+    pills.addEventListener('click', e => {
+      const btn = e.target.closest('.pill');
+      if (!btn) return;
+      activeCat = btn.dataset.cat;
+      renderPills();
+      renderGrid();
+    });
+
+    search.addEventListener('input', e => {
+      query = e.target.value;
+      renderGrid();
+    });
+
+    if (window.HELLO_WORLD_DATA) {
+      DATA = window.HELLO_WORLD_DATA;
+      renderPills();
+      renderGrid();
+    } else {
+      fetch('./data.json')
+        .then(r => r.json())
+        .then(json => {
+          DATA = json;
+          renderPills();
+          renderGrid();
+        })
+        .catch(() => {
+          grid.innerHTML = '<div class="empty">Unable to load language dataset.</div>';
+        });
+    }
+  </script>
+</body>
+</html>

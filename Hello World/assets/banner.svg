@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 280" width="960" height="280" role="img" aria-label="Hello World in 387 Programming Languages">
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#1c2128" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="fadeMask" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0d1117" stop-opacity="0"/>
+      <stop offset="85%" stop-color="#0d1117" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#0d1117" stop-opacity="0.9"/>
+    </linearGradient>
+    <style>
+      .bg { fill: #0d1117; }
+      .border { fill: none; stroke: #30363d; stroke-width: 1; }
+      .topbar { fill: #161b22; }
+      .divider { stroke: #21262d; stroke-width: 1; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; }
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+      .title { fill: #f0f6fc; font-size: 30px; font-weight: 600; letter-spacing: -0.6px; }
+      .subtitle { fill: #8b949e; font-size: 14px; font-weight: 400; }
+      .meta { fill: #8b949e; font-size: 11px; letter-spacing: 0.8px; }
+      .prompt { fill: #3fb950; font-size: 15px; font-weight: 600; }
+      .code { fill: #e6edf3; font-size: 15px; }
+      .lang-tag { fill: #7d8590; font-size: 11px; }
+      .accent { fill: #3fb950; }
+      .dot-r { fill: #30363d; }
+      .dot-y { fill: #30363d; }
+      .dot-g { fill: #3fb950; }
+
+      .cursor {
+        fill: #3fb950;
+        animation: blink 1.05s steps(1, end) infinite;
+      }
+      @keyframes blink {
+        0%, 49% { opacity: 1; }
+        50%, 100% { opacity: 0; }
+      }
+
+      .pulse {
+        animation: pulseDot 2.8s ease-in-out infinite;
+      }
+      @keyframes pulseDot {
+        0%, 100% { opacity: 0.45; }
+        50% { opacity: 1; }
+      }
+
+      /* 6 rotating real snippets across 18s total (3s each) */
+      .slide { opacity: 0; }
+      .s1 { animation: cycle 18s ease-in-out 0s infinite; }
+      .s2 { animation: cycle 18s ease-in-out 3s infinite; }
+      .s3 { animation: cycle 18s ease-in-out 6s infinite; }
+      .s4 { animation: cycle 18s ease-in-out 9s infinite; }
+      .s5 { animation: cycle 18s ease-in-out 12s infinite; }
+      .s6 { animation: cycle 18s ease-in-out 15s infinite; }
+
+      @keyframes cycle {
+        0%     { opacity: 0; transform: translateY(6px); }
+        3.5%   { opacity: 1; transform: translateY(0); }
+        13.5%  { opacity: 1; transform: translateY(0); }
+        17%    { opacity: 0; transform: translateY(-6px); }
+        100%   { opacity: 0; transform: translateY(-6px); }
+      }
+
+      .scan {
+        stroke: #3fb950;
+        stroke-opacity: 0.25;
+        stroke-width: 1;
+        stroke-dasharray: 120 960;
+        animation: sweep 6s linear infinite;
+      }
+      @keyframes sweep {
+        0%   { stroke-dashoffset: 960; }
+        100% { stroke-dashoffset: -120; }
+      }
+    </style>
+  </defs>
+
+  <!-- Base container -->
+  <rect x="0.5" y="0.5" width="959" height="279" rx="10" class="bg"/>
+  <rect x="1" y="40" width="958" height="239" rx="0" fill="url(#grid)"/>
+  <rect x="1" y="40" width="958" height="239" fill="url(#fadeMask)"/>
+
+  <!-- Terminal top bar -->
+  <path d="M 10.5 0.5 H 949.5 A 10 10 0 0 1 959.5 10.5 V 40 H 0.5 V 10.5 A 10 10 0 0 1 10.5 0.5 Z" class="topbar"/>
+  <line x1="0.5" y1="40" x2="959.5" y2="40" class="divider"/>
+  <line x1="0.5" y1="40" x2="959.5" y2="40" class="scan"/>
+
+  <!-- Window controls -->
+  <circle cx="22" cy="20" r="4.5" class="dot-r"/>
+  <circle cx="38" cy="20" r="4.5" class="dot-y"/>
+  <circle cx="54" cy="20" r="4.5" class="dot-g pulse"/>
+
+  <!-- Top bar path & live count -->
+  <text x="76" y="24" class="mono meta">hello-world / all-languages</text>
+  <text x="938" y="24" text-anchor="end" class="mono meta">387 FILES  ·  14 CATEGORIES</text>
+
+  <!-- Main Heading -->
+  <text x="44" y="102" class="sans title">Hello, World.</text>
+  <text x="44" y="130" class="sans subtitle">One program, written in 387 real programming languages — from 1957 Fortran to modern Zig, Rust, and Jaksel.</text>
+
+  <!-- Animated Terminal Snippet Box -->
+  <rect x="44" y="158" width="872" height="80" rx="7" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+
+  <!-- Static prompt -->
+  <text x="64" y="194" class="mono prompt">$</text>
+
+  <!-- Rotating code lines -->
+  <g class="slide s1">
+    <text x="84" y="194" class="mono code">printf("Hello, World!\n");</text>
+    <text x="896" y="194" text-anchor="end" class="mono lang-tag">C · 01-systems-and-compiled/c.c</text>
+    <rect x="330" y="180" width="8" height="17" class="cursor"/>
+  </g>
+
+  <g class="slide s2">
+    <text x="84" y="194" class="mono code">println!("Hello, World!");</text>
+    <text x="896" y="194" text-anchor="end" class="mono lang-tag">Rust · 01-systems-and-compiled/rust.rs</text>
+    <rect x="330" y="180" width="8" height="17" class="cursor"/>
+  </g>
+
+  <g class="slide s3">
+    <text x="84" y="194" class="mono code">IO.puts("Hello, World!")</text>
+    <text x="896" y="194" text-anchor="end" class="mono lang-tag">Elixir · 03-functional-and-logic/elixir.ex</text>
+    <rect x="312" y="180" width="8" height="17" class="cursor"/>
+  </g>
+
+  <g class="slide s4">
+    <text x="84" y="194" class="mono code">spill "Hello, World!"</text>
+    <text x="896" y="194" text-anchor="end" class="mono lang-tag">Jaksel · 12-esoteric-and-fun/jaksel.jaksel</text>
+    <rect x="284" y="180" width="8" height="17" class="cursor"/>
+  </g>
+
+  <g class="slide s5">
+    <text x="84" y="194" class="mono code">吾有一言。曰「「Hello, World!」」。書之。</text>
+    <text x="896" y="194" text-anchor="end" class="mono lang-tag">Wenyan · 12-esoteric-and-fun/wenyan.wy</text>
+    <rect x="408" y="180" width="8" height="17" class="cursor"/>
+  </g>
+
+  <g class="slide s6">
+    <text x="84" y="194" class="mono code">mov rax, 1 ; syscall write "Hello, World!"</text>
+    <text x="896" y="194" text-anchor="end" class="mono lang-tag">x86-64 NASM · 09-assembly-and-low-level/x86_64_nasm.asm</text>
+    <rect x="474" y="180" width="8" height="17" class="cursor"/>
+  </g>
+
+  <!-- Subtle output line -->
+  <text x="64" y="222" class="mono lang-tag">&gt; Hello, World!</text>
+
+  <!-- Outer hairline border -->
+  <rect x="0.5" y="0.5" width="959" height="279" rx="10" class="border"/>
+</svg>

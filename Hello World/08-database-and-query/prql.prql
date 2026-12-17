@@ -1,0 +1,2 @@
+from [{greeting = "Hello, World!"}]
+select greeting

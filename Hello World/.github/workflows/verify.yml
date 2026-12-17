@@ -1,0 +1,56 @@
+name: Verify Hello World Files
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  integrity:
+    name: Repository Integrity
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check for empty files
+        run: |
+          EMPTY=$(find [0-9][0-9]-* -type f -empty)
+          if [ -n "$EMPTY" ]; then
+            echo "Empty files found:"
+            echo "$EMPTY"
+            exit 1
+          fi
+          COUNT=$(find [0-9][0-9]-* -type f | wc -l)
+          echo "Verified $COUNT non-empty language files."
+
+  smoke-test:
+    name: Smoke Test Mainstream Languages
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run C, C++, Python, Node.js, Bash, Perl, Ruby, AWK
+        run: |
+          set -e
+          check() {
+            local name="$1"
+            local out="$2"
+            if [ "$out" != "Hello, World!" ]; then
+              echo "FAIL [$name]: got '$out'"
+              exit 1
+            fi
+            echo "PASS [$name]"
+          }
+
+          gcc 01-systems-and-compiled/c.c -o /tmp/hello_c
+          check "C" "$(/tmp/hello_c)"
+
+          g++ 01-systems-and-compiled/cpp.cpp -o /tmp/hello_cpp
+          check "C++" "$(/tmp/hello_cpp)"
+
+          check "Python" "$(python3 02-web-and-scripting/python.py)"
+          check "JavaScript" "$(node 02-web-and-scripting/javascript.js)"
+          check "Ruby" "$(ruby 02-web-and-scripting/ruby.rb)"
+          check "Perl" "$(perl 02-web-and-scripting/perl.pl)"
+          check "AWK" "$(awk -f 02-web-and-scripting/awk.awk)"
+          check "Bash" "$(bash 07-shell-and-automation/bash.sh)"

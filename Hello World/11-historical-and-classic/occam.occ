@@ -1,0 +1,4 @@
+#USE "course.lib"
+PROC main (CHAN OF BYTE screen!)
+  out.string ("Hello, World!*n", 0, screen!)
+:
